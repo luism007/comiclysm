@@ -1,3 +1,5 @@
+using Comiclysm.Api.Models.Enums;
+
 public class Product
 {
     public int Id {get; set; }
