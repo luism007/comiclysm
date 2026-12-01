@@ -44,7 +44,7 @@ public class ComiclysmDbContext: DbContext
         // Store -> InventoryItem (One-to-Many)
         modelBuilder.Entity<InventoryItem>()
         .HasOne(item => item.Store)
-        .WithMany()
+        .WithMany(store => store.InventoryItems)
         .HasForeignKey(item => item.StoreId)
         .OnDelete(DeleteBehavior.Restrict);
 

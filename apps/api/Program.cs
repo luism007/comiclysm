@@ -18,16 +18,22 @@ builder.Services.AddDbContext<ComiclysmDbContext>(
 
 
 // Existing Service - Temporary Registration
-builder.Services.AddSingleton<
-IComicInventoryService, 
-ComicInventoryService
+builder.Services.AddScoped<
+IInventoryService, 
+InventoryService
 >();
 
 var app = builder.Build();
 
+
 // Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
+    using var scope = app.Services.CreateScope();
+
+    var context = scope.ServiceProvider.GetRequiredService<ComiclysmDbContext>();
+    await DbSeeder.SeedAsync(context);
+    
     app.UseSwagger();
     app.UseSwaggerUI();
 }
