@@ -23,6 +23,10 @@ IInventoryService,
 InventoryService
 >();
 
+builder.Services.AddScoped<
+IStoreService,
+StoreService>();
+
 var app = builder.Build();
 
 
